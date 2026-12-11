@@ -24,6 +24,30 @@
           "value": "这一猜想问，贪心构造从第二行起是否在每一行中用到除一个数以外的所有正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row has no earlier row constraints. Each first column uses an empty current prefix of sum zero. Earlier partial sums are nonempty even at the first prefix index. The omission condition starts at the second paper row.",
+        "correspondence": {
+          "conclusion": "Every row beginning with the second has precisely one positive integer outside its complete infinite range, expressed by a unique-existence quantifier.",
+          "correspondence": "Paper indices start at one and Lean indices start at zero. The current prefix range has the number of entries before the current position and the earlier prefix range has positive length. Greedy least elements are determined uniquely in row-first and column-second order.",
+          "definitions": "Section Three defines quasi-permutations and their nonempty prefix sums. The proof of Theorem Two and Algorithm One specify the least positive unused entry avoiding every earlier-row prefix sum.",
+          "hypotheses": "The least-element rule is enforced for every position in every row. Its admissible set demands positivity, within-row nonrepetition and disjointness of the new partial sum from all earlier partial sums.",
+          "reviewer": "site-review-9qdvlez51UMrjsStjNjPpSdkiOiZMWzlf8nl0Q1kYqk",
+          "scope": "The source and target cover the entire first part of the conjecture. The separately numbered second part is about a comparison with the first entry and already has a fixed refutation. Its result has no proof direction for this target.",
+          "source_statement": "The exact original is part one of Conjecture Two on page six of the first version of Finite and infinite barrycades. It asserts that every greedy quasi-barrycade row after the first omits exactly one positive integer."
+        },
+        "dependencies": "The target imports Mathlib and uses natural numbers, finite ranges, sums, least elements and unique existence. Mathematical source dependencies are the definitions, Theorem Two and Algorithm One of the fixed paper. Server admission will check Lean elaboration.",
+        "domains": "The paper uses positive integers for entries and one-based row, column and positive prefix length indices. Lean uses natural-number row and column indices, enforces strict positivity of entries and omitted numbers, and adds one to the earlier prefix index.",
+        "evidence": {
+          "audit_sha256": "13c67534ea95ab16865de4daca4db51ebab60a552db602b085b6c6da5e76fa64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3110244776e2e5e2ed0a48c16cc8b6f996711b9925049723399c578a132a5983"
+        },
+        "nonvacuity": "The proof of Theorem Two gives existence at all greedy choices because finitely many earlier rows have sparse partial sums, leaving infinitely many candidates before excluding the finite used set. The least choices uniquely determine the complete array.",
+        "preparer": "site-publication-79ef8c2428219e6d95708d6449b874227de6c0cd",
+        "reviewer": "site-review-9qdvlez51UMrjsStjNjPpSdkiOiZMWzlf8nl0Q1kYqk",
+        "source_sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453",
+        "target_digest": "5f61bc6ef551627f6a6f8de70169845403f1631f7267666e02de914a62f3552f"
+      },
       "source": {
         "authors": [
           "Michał Dębski",
@@ -39,7 +63,7 @@
         "revision": "79ef8c2428219e6d95708d6449b874227de6c0cd",
         "sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f61bc6ef551627f6a6f8de70169845403f1631f7267666e02de914a62f3552f"
     }
   }

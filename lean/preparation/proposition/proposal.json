@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Construct the infinite rows in order from row one, and the entries of each row in order from position one.",
+      "id": "infinite-indexed-rows",
+      "lean_fragment": "∃ row : ℕ → ℕ → ℕ,\n    (∀ r k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each earlier row $j$, let\n$$\nS_j=\\left\\{\\sum_{\\ell=1}^{m}\\rho_j(\\ell):m\\ge 1\\right\\}\n$$\nbe the set of all its nonempty prefix sums.",
+      "id": "earlier-nonempty-prefix-sums",
+      "lean_fragment": "∀ i : ℕ, i < r → ∀ t : ℕ,\n            Finset.sum (Finset.range k) (row r) + a ≠\n              Finset.sum (Finset.range (t + 1)) (row i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At position $k$ of row $r$, let $s=\\sum_{\\ell=1}^{k-1}\\rho_r(\\ell)$, with $s=0$ for the empty prefix.",
+      "id": "current-prefix-sum",
+      "lean_fragment": "Finset.sum (Finset.range k) (row r) + a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose the smallest $a\\in\\mathbb{N}_{>0}$ that has not appeared in that prefix and for which $s+a\\notin S_j$ for every $1\\le j<r$. Set $\\rho_r(k)=a$.",
+      "id": "least-admissible-positive-entry",
+      "lean_fragment": "IsLeast\n        {a : ℕ | 0 < a ∧ (∀ j : ℕ, j < k → row r j ≠ a) ∧\n          (∀ i : ℕ, i < r → ∀ t : ℕ,\n            Finset.sum (Finset.range k) (row r) + a ≠\n              Finset.sum (Finset.range (t + 1)) (row i))}\n        (row r k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $r=1$, there are no earlier rows. The proof of Theorem Two establishes that an admissible choice always exists.",
+      "id": "first-row-and-construction-existence",
+      "lean_fragment": "∃ row : ℕ → ℕ → ℕ,\n    (∀ r k : ℕ,\n      IsLeast",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho_r(k)$ denote the $k$th entry of row $r$ in the greedy quasi-barrycade defined below. Prove or disprove that for every integer $r\\ge 2$ there is a unique $N_r\\in\\mathbb{N}_{>0}$ such that\n$$\n\\mathbb{N}_{>0}\\setminus \\{\\rho_r(k):k\\ge 1\\}=\\{N_r\\}.\n$$",
+      "id": "exactly-one-omitted-positive-integer",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r → ∃! n : ℕ, 0 < n ∧ ∀ k : ℕ, row r k ≠ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79ef8c2428219e6d95708d6449b874227de6c0cd",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the complete infinite greedy array by least admissible entries and asks for the existence and uniqueness of the omitted positive integer in every row after the first.",
+      "credit": "The first part of Conjecture Two was posed by Michał Dębski, Jarosław Grytczuk, Paweł Naroski, Bartłomiej Pawlik, Jakub Przybyło, and Małgorzata Śleszyńska-Nowak in Finite and infinite barrycades, the first arXiv version dated September sixteen, 2026. Their proof of Theorem Two supplies the greedy construction and its existence. The fixed Trureturing refutation concerns the distinct second part.",
+      "motivation": "The greedy construction gives a break-free infinite quasi-barrycade. The authors ask whether it also exhausts the positive integers in each later row except for exactly one omitted number.",
+      "statement": "Let $\\rho_r(k)$ denote the $k$th entry of row $r$ in the greedy quasi-barrycade defined below. Prove or disprove that for every integer $r\\ge 2$ there is a unique $N_r\\in\\mathbb{N}_{>0}$ such that\n$$\n\\mathbb{N}_{>0}\\setminus \\{\\rho_r(k):k\\ge 1\\}=\\{N_r\\}.\n$$",
+      "title": "Every Greedy Quasi-Barrycade Row after the First Omits Exactly One Positive Integer"
+    },
+    "zh": {
+      "contribution": "形式化目标用最小可行正整数刻画整个无限贪心行列，要求从第二行起每行存在唯一一个从未出现的正整数。",
+      "credit": "猜想二第一款由 Michał Dębski、Jarosław Grytczuk、Paweł Naroski、Bartłomiej Pawlik、Jakub Przybyło 与 Małgorzata Śleszyńska-Nowak 在 2026 年 9 月 16 日发表的预印本 Finite and infinite barrycades 第一版中提出。定理二的证明给出贪心构造及其存在性。Trureturing 的固定否证针对同一猜想的第二款。",
+      "motivation": "论文的贪心构造得到无断点的无限拟壁垒。作者进一步追问除首行外的每一行是否都能覆盖除恰好一个数之外的全部正整数。",
+      "statement": "设 $\\rho_r(k)$ 为下文定义的贪心拟壁垒中第 $r$ 行的第 $k$ 项。证明或否证以下猜想。对每个整数 $r\\ge 2$，存在唯一的 $N_r\\in\\mathbb{N}_{>0}$，使得\n$$\n\\mathbb{N}_{>0}\\setminus \\{\\rho_r(k):k\\ge 1\\}=\\{N_r\\}.\n$$",
+      "title": "贪心拟壁垒中除首行外每行恰遗漏一个正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094526-3A2B-LaterGreedyQuasiBarrycadeRowsOmitExactlyOnePositiveInteger",
+  "review_scope": {
+    "boundary_cases": "The first row has no earlier row constraints. Each first column uses an empty current prefix of sum zero. Earlier partial sums are nonempty even at the first prefix index. The omission condition starts at the second paper row.",
+    "correspondence": {
+      "conclusion": "Every row beginning with the second has precisely one positive integer outside its complete infinite range, expressed by a unique-existence quantifier.",
+      "correspondence": "Paper indices start at one and Lean indices start at zero. The current prefix range has the number of entries before the current position and the earlier prefix range has positive length. Greedy least elements are determined uniquely in row-first and column-second order.",
+      "definitions": "Section Three defines quasi-permutations and their nonempty prefix sums. The proof of Theorem Two and Algorithm One specify the least positive unused entry avoiding every earlier-row prefix sum.",
+      "hypotheses": "The least-element rule is enforced for every position in every row. Its admissible set demands positivity, within-row nonrepetition and disjointness of the new partial sum from all earlier partial sums.",
+      "reviewer": "site-review-9qdvlez51UMrjsStjNjPpSdkiOiZMWzlf8nl0Q1kYqk",
+      "scope": "The source and target cover the entire first part of the conjecture. The separately numbered second part is about a comparison with the first entry and already has a fixed refutation. Its result has no proof direction for this target.",
+      "source_statement": "The exact original is part one of Conjecture Two on page six of the first version of Finite and infinite barrycades. It asserts that every greedy quasi-barrycade row after the first omits exactly one positive integer."
+    },
+    "dependencies": "The target imports Mathlib and uses natural numbers, finite ranges, sums, least elements and unique existence. Mathematical source dependencies are the definitions, Theorem Two and Algorithm One of the fixed paper. Server admission will check Lean elaboration.",
+    "domains": "The paper uses positive integers for entries and one-based row, column and positive prefix length indices. Lean uses natural-number row and column indices, enforces strict positivity of entries and omitted numbers, and adds one to the earlier prefix index.",
+    "nonvacuity": "The proof of Theorem Two gives existence at all greedy choices because finitely many earlier rows have sparse partial sums, leaving infinitely many candidates before excluding the finite used set. The least choices uniquely determine the complete array.",
+    "preparer": "site-publication-79ef8c2428219e6d95708d6449b874227de6c0cd",
+    "reviewer": "site-review-9qdvlez51UMrjsStjNjPpSdkiOiZMWzlf8nl0Q1kYqk",
+    "source_sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453",
+    "target_digest": "5f61bc6ef551627f6a6f8de70169845403f1631f7267666e02de914a62f3552f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michał Dębski",
+      "Jarosław Grytczuk",
+      "Paweł Naroski",
+      "Bartłomiej Pawlik",
+      "Jakub Przybyło",
+      "Małgorzata Śleszyńska-Nowak"
+    ],
+    "locator": "Section Three dot One, page six, Conjecture Two, part one",
+    "path": "README.md",
+    "prior_credit": "The authors of Finite and infinite barrycades proposed this conjecture in the first version of their preprint.",
+    "revision": "79ef8c2428219e6d95708d6449b874227de6c0cd",
+    "sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453"
+  },
+  "source_digest": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453",
+  "sources": {
+    "README.md": {
+      "sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ row : ℕ → ℕ → ℕ,\n    (∀ r k : ℕ,\n      IsLeast\n        {a : ℕ | 0 < a ∧ (∀ j : ℕ, j < k → row r j ≠ a) ∧\n          (∀ i : ℕ, i < r → ∀ t : ℕ,\n            Finset.sum (Finset.range k) (row r) + a ≠\n              Finset.sum (Finset.range (t + 1)) (row i))}\n        (row r k)) ∧\n    ∀ r : ℕ, 1 ≤ r → ∃! n : ℕ, 0 < n ∧ ∀ k : ℕ, row r k ≠ n\n",
+    "state": "preparing",
+    "target_digest": "5f61bc6ef551627f6a6f8de70169845403f1631f7267666e02de914a62f3552f"
+  },
+  "target_id": "proposition"
+}
