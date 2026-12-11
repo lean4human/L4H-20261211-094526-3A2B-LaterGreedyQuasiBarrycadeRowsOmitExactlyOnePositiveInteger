@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094526-3A2B-LaterGreedyQuasiBarrycadeRowsOmitExactlyOnePositiveInteger",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho_r(k)$ denote the $k$th entry of row $r$ in the greedy quasi-barrycade defined below. Prove or disprove that for every integer $r\\ge 2$ there is a unique $N_r\\in\\mathbb{N}_{>0}$ such that\n$$\n\\mathbb{N}_{>0}\\setminus \\{\\rho_r(k):k\\ge 1\\}=\\{N_r\\}.\n$$",
+          "title": "Every Greedy Quasi-Barrycade Row after the First Omits Exactly One Positive Integer",
+          "value": "The conjecture asks whether the greedy construction uses all positive integers except one in each row after the first."
+        },
+        "zh": {
+          "statement": "设 $\\rho_r(k)$ 为下文定义的贪心拟壁垒中第 $r$ 行的第 $k$ 项。证明或否证以下猜想。对每个整数 $r\\ge 2$，存在唯一的 $N_r\\in\\mathbb{N}_{>0}$，使得\n$$\n\\mathbb{N}_{>0}\\setminus \\{\\rho_r(k):k\\ge 1\\}=\\{N_r\\}.\n$$",
+          "title": "贪心拟壁垒中除首行外每行恰遗漏一个正整数",
+          "value": "这一猜想问，贪心构造从第二行起是否在每一行中用到除一个数以外的所有正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michał Dębski",
+          "Jarosław Grytczuk",
+          "Paweł Naroski",
+          "Bartłomiej Pawlik",
+          "Jakub Przybyło",
+          "Małgorzata Śleszyńska-Nowak"
+        ],
+        "locator": "Section Three dot One, page six, Conjecture Two, part one",
+        "path": "README.md",
+        "prior_credit": "The authors of Finite and infinite barrycades proposed this conjecture in the first version of their preprint.",
+        "revision": "79ef8c2428219e6d95708d6449b874227de6c0cd",
+        "sha256": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453"
+      },
+      "state": "preparing",
+      "target_digest": "5f61bc6ef551627f6a6f8de70169845403f1631f7267666e02de914a62f3552f"
+    }
+  }
 }
