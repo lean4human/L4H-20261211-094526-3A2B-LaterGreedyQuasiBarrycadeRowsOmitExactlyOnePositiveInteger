@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean indices zero for the row and the position correspond to the first row and its first position in the paper.",
+      "clause": "infinite-indexed-rows",
+      "conclusion": "There is one total array of entries on the full infinite domain, subject to the complete greedy rule and the later omission assertion.",
+      "definitions": "The paper numbers rows and entries from one. Each Lean natural index corresponds to the paper index increased by one.",
+      "dependencies": "Section Three on page four defines an infinite quasi-barrycade and Section Three dot One on page five specifies this construction.",
+      "hypotheses": "All the rows are built from positive integers without repeats in an individual row, as imposed by the least admissible entry condition.",
+      "nonvacuity": "The proof of Theorem Two on page five ensures that a least admissible positive integer is available at every step of the row construction.",
+      "quantifiers": "The existential quantifier selects one entire array. Every natural row index and every natural column index is included in its defining rule.",
+      "scope_and_credit": "The six paper authors define the specific greedy quasi-barrycade that their first part of Conjecture Two concerns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix index zero tests the first entry of the earlier row. The impossible earlier row condition at row index zero removes all such tests.",
+      "clause": "earlier-nonempty-prefix-sums",
+      "conclusion": "The new partial sum differs from every nonempty prefix sum of each earlier row, giving exactly the forbidden partial sums of the source.",
+      "definitions": "The finite sum over the range of the earlier prefix index increased by one is precisely the sum of a nonempty initial segment of that earlier row.",
+      "dependencies": "The partial sum definition on page four and the proof of Theorem Two on page five are the mathematical sources of this rule.",
+      "hypotheses": "The tested row index is strictly smaller than the current index, and the compared partial sum extends through an actual entry of that earlier row.",
+      "nonvacuity": "For any row after the first, earlier rows have infinitely many finite prefixes. Theorem Two justifies that avoiding them leaves admissible choices.",
+      "quantifiers": "Each earlier row is universally quantified. Every natural value of the prefix index represents one positive prefix length.",
+      "scope_and_credit": "The condition concerns partial sums of the greedy construction defined by Dębski and the other five authors in Section Three dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero in the Lean column index, the finite range is empty and its sum is zero, matching the initial value in Algorithm One.",
+      "clause": "current-prefix-sum",
+      "conclusion": "The sum appearing on the left of the inequality against earlier partial sums is exactly the proposed next partial sum in the printed construction.",
+      "definitions": "The current prefix uses the positions strictly before the current entry. Its sum is the finite sum of the row function over the range of the column index.",
+      "dependencies": "Algorithm One on page eleven initializes the running sum to zero and updates it by adding the chosen entry after each step.",
+      "hypotheses": "Only entries already present in the current row contribute to this sum. The proposed positive entry is added once to test the new partial sum.",
+      "nonvacuity": "The initial sum is defined even when there are no preceding entries. All subsequent prefix sums are finite sums of natural numbers.",
+      "quantifiers": "The sum is taken separately at every row and column position in the universal greedy condition of the target.",
+      "scope_and_credit": "The current prefix sum convention follows the paper authors and is encoded in Lean with the zero-based index translation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first column the within-row nonrepetition check is empty. At the first row the earlier-row check is empty. Neither case removes the positivity or least-element requirement.",
+      "clause": "least-admissible-positive-entry",
+      "conclusion": "The actual entry is the smallest admissible positive integer. Positivity and absence from all earlier positions follow from its membership in the candidate set.",
+      "definitions": "IsLeast asserts membership in the candidate set together with the lower bound against all members. The candidate set is defined by positivity, prefix nonrepetition and prior partial sum avoidance.",
+      "dependencies": "The exact selection rule is in Theorem Two on page five and in steps seven through ten of Algorithm One on page eleven.",
+      "hypotheses": "The conjunction imposes all three source conditions simultaneously. The strict inequalities select just the prefix of the current row and the earlier rows.",
+      "nonvacuity": "Theorem Two proves that each stage has an admissible choice by bounding the number of earlier partial sums below a cutoff. A nonempty set of natural numbers has a least element.",
+      "quantifiers": "At every position, the least-element condition includes every positive candidate, every earlier position in the same row, and every prefix of every earlier row.",
+      "scope_and_credit": "The target constrains the precise greedy construction of the paper authors. It consequently cannot choose an arbitrary quasi-barrycade or the later grasshopper constructions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row is constrained by positive least unused entries alone. Its value set is all positive integers and it is excluded from the later omission requirement.",
+      "clause": "first-row-and-construction-existence",
+      "conclusion": "The relation characterizes the particular greedy array. Uniqueness follows by considering the dependency order of row index first and then column index, since equal earlier data give equal least candidates.",
+      "definitions": "At each stage, the candidates depend only on preceding positions of the same row and all entries of earlier rows. The natural order makes their least member unique.",
+      "dependencies": "Theorem Two on page five gives existence. Uniqueness of the described least-choice construction uses the well-founded row-first and column-second dependency order.",
+      "hypotheses": "The paper construction requires avoidance of the earlier partial sums and nonrepetition in the current row even before the omission property is considered.",
+      "nonvacuity": "The paper supplies existence of the greedy array via Theorem Two. This ensures that existence in the formal target is not an additional unsolved condition.",
+      "quantifiers": "The existence assertion ranges over one array with the defining condition imposed at every pair of natural indices, including the first row.",
+      "scope_and_credit": "The existence result belongs to the six authors. It is a proved ingredient of their conjecture about this particular infinite greedy array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row is excluded by the bound and the second row is included. Zero is excluded from the omitted numbers, and no finite truncation of a row is substituted for its infinite range.",
+      "clause": "exactly-one-omitted-positive-integer",
+      "conclusion": "Unique existence of the omitted positive number is equivalent to the paper statement that the complement of the entire row value set is a singleton.",
+      "definitions": "The range consists of all entries at all columns. Its complement among positive integers consists precisely of positive numbers unequal to every entry.",
+      "dependencies": "The conclusion is the first part of Conjecture Two on page six. The definitions on pages four and five and Algorithm One on page eleven determine its row function.",
+      "hypotheses": "The array obeys the greedy rule for all rows and all positions, and the later-row bound uses one as the smallest zero-based row index.",
+      "nonvacuity": "Theorem Two supplies the array. The paper states that the second and third rows omit one and two respectively, giving concrete instances consistent with the conjecture.",
+      "quantifiers": "For each row from the second onward, there exists exactly one positive natural number that is unequal to the entry at every natural column index.",
+      "scope_and_credit": "This is the independent first part of Conjecture Two posed by the six authors. The archived Trureturing disproof concerns only the relation between the least omitted value and the first entry in the second part.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3110244776e2e5e2ed0a48c16cc8b6f996711b9925049723399c578a132a5983",
+  "repository": "lean4human/L4H-20261211-094526-3A2B-LaterGreedyQuasiBarrycadeRowsOmitExactlyOnePositiveInteger",
+  "reviewer_operation": "site-review-9qdvlez51UMrjsStjNjPpSdkiOiZMWzlf8nl0Q1kYqk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the printed first part of Conjecture Two on page six, the positive integer and partial sum definitions on page four, the greedy selection and existence proof on page five, and Algorithm One on page eleven against the frozen README and the complete Target declaration. Every row and every column is covered, the empty current prefix and nonempty earlier prefixes have the correct lengths, the least available positive number fixes the intended array, and the unique omitted positive number is required in every row after the first. The original and translated publication fields agree in meaning and the saved references credit the six original authors. The separate second part of Conjecture Two is a distinct statement already recorded under a different permanent problem number. Its fixed refutation does not settle this first part.",
+  "source_digest": "b7811b1643cfe14f820c2d499ea9d6f40f79f43d317fa99a255eded558202453",
+  "target_id": "proposition"
+}
